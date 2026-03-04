@@ -1,0 +1,110 @@
+---
+description: معيار منظار - أنماط المكونات (Hero, Cards, Stats, Navbar, Footer, Buttons)
+globs: "**/*.tsx,**/*.jsx"
+alwaysApply: false
+---
+
+# أنماط مكونات منظار
+
+## Hero Section
+
+- خلفية: تدرج داكن مع overlay على صور خلفية
+- وسم (Badge) فوق العنوان: نص صغير + أيقونة/نقطة ملونة
+- عنوان: `--font-hero` بوزن bold
+- عنوان فرعي: `--minthar-text-secondary` بـ `max-width: 640px`
+- أزرار CTA: زر أساسي ملون + زر ثانوي شفاف
+- صور: 3 صور متداخلة أو معرض أفقي متحرك
+- `min-height: 90vh`
+
+## بطاقات المشاريع (Portfolio Cards)
+
+```css
+background: var(--minthar-bg-card);
+border: 1px solid var(--minthar-border-subtle);
+border-radius: 16px;
+padding: 24px-32px;
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* hover: translateY(-4px) + توهج حدود خفيف */
+```
+
+- شعار: 48-64px دائري أو مربع مستدير
+- وسم القطاع: `--font-tag` + `--minthar-text-muted`
+- عنوان: H3 بوزن semibold
+- وصف: 2-3 أسطر بـ `--minthar-text-secondary`
+
+## قسم الإحصائيات (Stats)
+
+- تخطيط: grid 4 أعمدة (2 على الموبايل)
+- الرقم: 3rem-4.5rem bold بـ `--minthar-text-primary`
+- الوحدة/اللاحقة: بـ `--minthar-accent-primary` (K+, +)
+- الوصف: نص صغير `--minthar-text-muted`
+- تأثير: counter animation عند الظهور في viewport
+
+## شريط الشركاء (Marquee)
+
+```css
+.marquee-track {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  gap: 3rem;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+/* الشعارات: grayscale(100%) opacity(0.6) → hover: grayscale(0%) opacity(1) */
+```
+
+## الخطوات المرقمة (Steps)
+
+- الأرقام: 01, 02, 03 بخط 2rem بلون accent/خافت
+- العنوان: H3 semibold
+- الوصف: فقرة قصيرة بلون ثانوي
+- خط متقطع أو تدرج يربط الخطوات
+- ظهور متتالي (staggered) عند التمرير
+
+## Navbar
+
+- شفاف في الأعلى → `backdrop-filter: blur(12px) saturate(180%)` عند التمرير
+- خلفية عند التمرير: `rgba(10, 10, 11, 0.8)`
+- الشعار: يمين (RTL)، الروابط: وسط، CTA: يسار (RTL)
+- ارتفاع: 64-72px، `position: fixed`، `z-index: 50`
+- `border-bottom`: transparent → `--minthar-border` عند التمرير
+
+## الأزرار
+
+```css
+.btn-primary {
+  background: var(--minthar-accent-primary);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.btn-primary:hover {
+  background: var(--minthar-accent-glow);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--minthar-text-primary);
+  border: 1px solid var(--minthar-border);
+  padding: 12px 28px;
+  border-radius: 10px;
+}
+.btn-secondary:hover {
+  border-color: var(--minthar-text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+}
+```
+
+## Footer
+
+- خلفية أغمق من بقية الموقع
+- 3-4 أعمدة: عن الشركة، الخدمات، المراجع، التواصل
+- الشعار في الأعلى مع وصف قصير
+- روابط: `--minthar-text-secondary` → `--minthar-text-primary` عند hover
+- `border-top` دقيق، حقوق نشر في الأسفل
+- أيقونات تواصل أحادية اللون

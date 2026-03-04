@@ -1,0 +1,61 @@
+---
+description: معيار منظار - نظام الحركة والرسوم المتحركة
+globs: "**/*.css,**/*.tsx,**/*.jsx"
+alwaysApply: false
+---
+
+# نظام حركة منظار (Motion System)
+
+الحركة في منظار **هادئة ومؤسسية** — لا مرحة ولا طفولية ولا مبالغ فيها.
+
+## التوقيتات
+
+```css
+--duration-fast: 150ms;
+--duration-normal: 300ms;
+--duration-slow: 500ms;
+--duration-entrance: 700ms;
+```
+
+## المنحنيات
+
+```css
+--ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+--ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+--ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+```
+
+## أنماط الظهور عند التمرير
+
+```css
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--duration-entrance) var(--ease-default),
+              transform var(--duration-entrance) var(--ease-default);
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+```
+
+## الظهور المتتالي (Stagger)
+
+```css
+.stagger-child:nth-child(1) { transition-delay: 0ms; }
+.stagger-child:nth-child(2) { transition-delay: 100ms; }
+.stagger-child:nth-child(3) { transition-delay: 200ms; }
+.stagger-child:nth-child(4) { transition-delay: 300ms; }
+```
+
+## قواعد الحركة
+
+- استخدم `IntersectionObserver` لتفعيل الرسوم عند الظهور في viewport
+- تأثير fade-up على كل الأقسام عند التمرير
+- Counter animation للأرقام عند الظهور
+- Marquee مستمر وسلس لشريط الشركاء (30s linear infinite)
+- Hover effects: `translateY(-1px)` للأزرار، `translateY(-4px)` للبطاقات
+- لا تستخدم bounce أو spring animations مبالغ فيها
+- `transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1)` للبطاقات
+- `transition: all 0.2s ease` للأزرار

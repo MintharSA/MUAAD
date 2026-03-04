@@ -1,0 +1,59 @@
+---
+description: معيار منظار - بنية مشروع Next.js المتوقعة وتعليمات التحويل
+alwaysApply: true
+---
+
+# بنية مشروع منظار (Next.js)
+
+```
+src/
+├── app/
+│   ├── layout.tsx          ← RTL + الخطوط العربية + المتغيرات
+│   ├── page.tsx            ← الصفحة الرئيسية
+│   ├── globals.css         ← المتغيرات + الأنماط الأساسية
+│   └── [pages]/
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   ├── Footer.tsx
+│   │   └── Container.tsx
+│   ├── sections/
+│   │   ├── Hero.tsx
+│   │   ├── Stats.tsx
+│   │   ├── Partners.tsx
+│   │   ├── Portfolio.tsx
+│   │   ├── Steps.tsx
+│   │   ├── Blog.tsx
+│   │   └── Gallery.tsx
+│   ├── ui/
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Badge.tsx
+│   │   ├── Counter.tsx
+│   │   └── Marquee.tsx
+│   └── shared/
+│       ├── ScrollReveal.tsx
+│       └── StaggerChildren.tsx
+├── lib/
+│   ├── fonts.ts            ← تحميل الخطوط العربية
+│   └── cn.ts               ← دالة دمج الأصناف
+├── styles/
+│   └── design-tokens.css   ← كل المتغيرات
+└── public/
+    ├── images/
+    ├── brands/
+    └── partners/
+```
+
+## تعليمات التحويل (عند تحويل موقع موجود)
+
+1. حوّل كل المحتوى للعربية واجعله RTL
+2. استبدل كل الألوان بنظام منظار الداكن
+3. استبدل الخطوط بـ IBM Plex Sans Arabic
+4. أعد بناء Navbar: شفاف + blur عند التمرير
+5. أعد هيكلة Hero: عنوان ضخم + وسم فوقي + وصف ثانوي + CTAs
+6. أضف قسم الأرقام مع counter animation
+7. حوّل البطاقات لنمط منظار الداكن مع hover effects
+8. أضف fade-up + stagger على كل الأقسام
+9. أعد بناء Footer: غني ومنظم ومتعدد الأعمدة
+10. راجع المسافات: سخية بين الأقسام ومتنفسة

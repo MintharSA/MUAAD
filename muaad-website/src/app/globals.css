@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* === Bronze Scale — The Material === */
+  --color-bronze-950: #1A0E05;
+  --color-bronze-900: #2A1A0A;
+  --color-bronze-800: #4A2E14;
+  --color-bronze-700: #6B4220;
+  --color-bronze-600: #8C562C;
+  --color-bronze-500: #AD6B38;
+  --color-bronze-400: #C48550;
+  --color-bronze-300: #D4A070;
+  --color-bronze-200: #E0BB94;
+  --color-bronze-100: #ECD5B8;
+  --color-bronze-50: #F5EBE0;
+
+  /* === Silver Scale — The Structure === */
+  --color-silver-900: #1C1C1E;
+  --color-silver-800: #27272A;
+  --color-silver-700: #3F3F46;
+  --color-silver-600: #52525B;
+  --color-silver-500: #71717A;
+  --color-silver-400: #A1A1AA;
+  --color-silver-300: #D4D4D8;
+  --color-silver-200: #E4E4E7;
+  --color-silver-100: #F4F4F5;
+  --color-silver-50: #FAFAFA;
+
+  /* === Accent — Molten Bronze === */
+  --color-accent: #C9962D;
+  --color-accent-bright: #D4A73B;
+  --color-accent-soft: #E0C078;
+  --color-accent-muted: #A57B24;
+
+  /* === Dark Base — The Factory Floor === */
+  --color-bg-primary: #0C0A09;
+  --color-bg-secondary: #141210;
+  --color-bg-tertiary: #1A1714;
+  --color-bg-elevated: #211D19;
+
+  /* === Text === */
+  --color-text-primary: #F4F4F5;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #52525B;
+  --color-text-accent: #D4A070;
+
+  /* === Borders === */
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-default: rgba(255, 255, 255, 0.10);
+  --color-border-hover: rgba(173, 107, 56, 0.25);
+
+  /* === Font === */
+  --font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* === Shadows === */
+  --shadow-bronze: 0 8px 32px rgba(26, 14, 5, 0.4);
+  --shadow-bronze-lg: 0 12px 40px rgba(26, 14, 5, 0.5);
+  --shadow-accent: 0 4px 24px rgba(201, 150, 45, 0.2);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 4px 24px rgba(201, 150, 45, 0.25);
+
+  /* === Animation === */
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-rtl: marquee-rtl 30s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes marquee-rtl {
+    from { transform: translateX(0); }
+    to { transform: translateX(50%); }
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100dvh;
+}
+
+body {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-bronze-500);
+  color: var(--color-silver-50);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bronze-700);
+  border-radius: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-snap-type: none !important;
+  }
+}
